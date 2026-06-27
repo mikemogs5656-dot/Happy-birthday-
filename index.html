@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Kavya!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="particles-container"></div>
+
+    <div class="game-container">
+        
+        <div class="screen active" id="screen-1">
+            <div class="header-bar">💖 SLIDE TO START 💖</div>
+            <div class="card-body light-pink-bg">
+                <div class="pixel-outer-border">
+                    <h1 class="birthday-title-main">HAPPY BIRTHDAY<br><span class="highlight-name">KAVYA</span></h1>
+                    <p class="sub-heart-text">💖 YOU FILL MY HEART 💖</p>
+                    
+                    <div class="heart-row float-anim">
+                        <div class="pixel-heart" id="h1">
+                            <div class="inner-core"></div>
+                        </div>
+                        <div class="pixel-heart" id="h2">
+                            <div class="inner-core"></div>
+                        </div>
+                        <div class="pixel-heart" id="h3">
+                            <div class="inner-core"></div>
+                        </div>
+                    </div>
+
+                    <button class="pixel-action-btn" onclick="fillHearts()">FILL MY HEART 💖</button>
+                </div>
+            </div>
+            <div class="footer-bar">● ○ ○ ○ ○ ○ ○ 1</div>
+        </div>
+
+        <div class="screen" id="screen-2">
+            <div class="header-bar">💖 YOU DID IT! 💖</div>
+            <div class="card-body light-pink-bg">
+                <div class="heart-row float-anim">
+                    <div class="pixel-heart full"></div>
+                    <div class="pixel-heart full"></div>
+                    <div class="pixel-heart full"></div>
+                </div>
+                <div class="retro-dialogue-box">
+                    I'm glad that you are in my life and I'm grateful for the giggles and smile you've put on my face. ❤️
+                </div>
+                <button class="pixel-action-btn" onclick="nextScreen(3)">NEXT ➔</button>
+            </div>
+            <div class="footer-bar">○ ● ○ ○ ○ ○ ○ 2</div>
+        </div>
+
+        <div class="screen" id="screen-3">
+            <div class="header-bar">💖 A SECRET FOR YOU 💖</div>
+            <div class="card-body light-pink-bg">
+                <div class="retro-envelope">
+                    <div class="envelope-flap-down"></div>
+                    <div class="center-heart">❤️</div>
+                </div>
+                <button class="pixel-action-btn wide-btn" onclick="triggerLoadingScreen()">OPEN LETTER ✉️</button>
+            </div>
+            <div class="footer-bar">○ ○ ● ○ ○ ○ ○ 3</div>
+        </div>
+
+        <div class="screen" id="screen-4">
+            <div class="header-bar dark-accent">💖 OPENING... 💖</div>
+            <div class="card-body dark-magenta-bg">
+                <div class="retro-envelope open">
+                    <div class="letter-slide-up">❤️</div>
+                </div>
+                <div class="pixel-loading-container">
+                    <div class="pixel-loading-fill" id="loading-bar"></div>
+                </div>
+            </div>
+            <div class="footer-bar dark-accent">○ ○ ○ ● ○ ○ ○ 4</div>
+        </div>
+
+        <div class="screen" id="screen-5">
+            <div class="header-bar dark-accent">💖 SECRET LETTER 💖</div>
+            <div class="card-body dark-magenta-bg">
+                <div class="parchment-container">
+                    <p>Happy birthday, dumbie.</p>
+                    <p style="margin: 15px 0;">Happy 19.</p>
+                    <p>I'm not gonna say like routine shi like may you live long forever like that but I just wanna say I love you and you're the best person I know and the only person I would share anything.</p>
+                    <p style="margin-top: 15px;">I wanna be there for all the birthdays that come as long as you're alive.</p>
+                    <p style="margin-top: 15px;">Whenever anything happens to you or you're down...</p>
+                    <div class="scroll-arrow">▼</div>
+                </div>
+                <button class="pixel-action-btn" onclick="nextScreen(6)">READ MORE ➔</button>
+            </div>
+            <div class="footer-bar dark-accent">○ ○ ○ ○ ● ○ ○ 5</div>
+        </div>
+
+        <div class="screen" id="screen-6">
+            <div class="header-bar dark-accent">💖 SECRET LETTER 💖</div>
+            <div class="card-body dark-magenta-bg">
+                <div class="parchment-container">
+                    <p>I'm always here for you. Only for you.</p>
+                    <p style="margin-top: 15px;">I'm happy I got to meet you. I'm not insecure anymore. I know that I'm your favourite person.</p>
+                    <p style="margin-top: 15px;">You don't have to tell me that you love me. I know.</p>
+                    <p style="margin-top: 15px;">You don't want relationships until you're 25. I respect that. I have patience. I can wait.</p>
+                    <div class="parchment-footer">
+                        <div class="signature">Love,<br><span style="color:#ff4d6d;">Vasu ❤️</span></div>
+                        <div class="pixel-bear-icon">🐻✉️</div>
+                    </div>
+                </div>
+                <button class="pixel-action-btn" onclick="triggerFinalScreen()">CLOSE LETTER ➔</button>
+            </div>
+            <div class="footer-bar dark-accent">○ ○ ○ ○ ○ ● ○ 6</div>
+        </div>
+
+        <div class="screen" id="screen-7">
+            <div class="header-bar final-accent">✨ FOREVER MORE ✨</div>
+            <div class="card-body dark-night-bg">
+                
+                <div class="starry-sky-deco">
+                    <span class="pixel-star blink-1">✨</span>
+                    <span class="pixel-moon">🌙</span>
+                    <span class="pixel-star blink-2">✨</span>
+                </div>
+
+                <div class="retro-dialogue-box final-message-card">
+                    "youre like the stars and the moon that makes the sky bright in the darkest nights, my life brightens when i get to finally talk to you"
+                </div>
+
+                <div class="heart-row float-anim">
+                    <div class="pixel-heart full"></div>
+                </div>
+
+            </div>
+            <div class="footer-bar final-accent">○ ○ ○ ○ ○ ○ ● 7</div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
